@@ -44,8 +44,10 @@
   $uname = $_POST['uname'];
   $pwd = $_POST['pwd'];
 
-  $sql = "SELECT id FROM user where uname='$uname' and pwd='$pwd'";
-  $result = $conn->query($sql);
+  $stmt = $conn->prepare("SELECT id FROM user where uname=? and pwd=?");
+  $stmt->bind_param("ss", $uname, $pwd);
+  $stmt->execute();
+  $result = $stmt->get_result();
   
   if ($result->num_rows > 0) {
       $row = $result->fetch_assoc();
